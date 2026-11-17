@@ -1609,3 +1609,22 @@ a {
 .buscador-sug mark { background: none; color: var(--color-heading); font-weight: 700; }
 .buscador-sug__extra { flex: none; font-size: 0.75rem; color: var(--color-text-muted); }
 .buscador-sug--marca .buscador-sug__extra { color: var(--color-accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Marcas: ver todas sin tener que desplazarse (escritorio en columnas, celular con barra visible) */
+.marcas-dropdown { scrollbar-width: auto; scrollbar-color: var(--color-accent) transparent; }
+.marcas-dropdown::-webkit-scrollbar { width: 8px; }
+.marcas-dropdown::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: 8px; }
+@media (min-width: 900px) {
+  .marcas-dropdown {
+    position: fixed;
+    top: 88px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(760px, 92vw);
+    grid-template-columns: repeat(4, 1fr);
+    max-height: 75vh;
+    padding: 0.5rem;
+  }
+  .marcas-dropdown__item { padding: 0.45rem 0.7rem; border-radius: 8px; font-size: 0.88rem; }
+}
