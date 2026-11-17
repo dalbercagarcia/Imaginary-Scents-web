@@ -2495,5 +2495,33 @@
     "concentracion": "EDP",
     "estaciones": "Primavera – Verano",
     "momento": "Día"
+  },
+  {
+    "id": "gucci-guilty-elixir-homme",
+    "nombre": "Guilty Elixir de Parfum pour Homme",
+    "marca": "Gucci",
+    "categoria": "diseñador",
+    "fechaIngreso": "2026-11-17",
+    "imagen": "assets/gucci-guilty-elixir-homme.png",
+    "descripcion": "Flor de azahar, nuez moscada y pimienta de Jamaica abren con un toque especiado y luminoso; el azahar se une a la raíz de lirio y al osmanto en un corazón floral y suave, y la vainilla, el benjuí, el pachulí y el Ambrofix lo cierran cálido, cremoso y magnético.",
+    "perfil": [
+      "oriental",
+      "amaderada"
+    ],
+    "temporada": "frio",
+    "frase": "Para el hombre que seduce con carácter: cálido, especiado y adictivo, perfecto para días frescos y noches con presencia 🔥🌸",
+    "variantes": [
+      {
+        "ml": 5,
+        "precio": 55
+      },
+      {
+        "ml": 10,
+        "precio": 99
+      }
+    ],
+    "concentracion": "Elixir de Parfum",
+    "estaciones": "Primavera – Otoño – Invierno",
+    "momento": "Día y noche"
   }
 ]
