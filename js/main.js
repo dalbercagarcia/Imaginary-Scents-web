@@ -208,13 +208,21 @@ function initNotas() {
 let categoriaActual = 'todos';
 let busquedaActual = '';
 
+// Normaliza texto para buscar sin importar tildes, mayúsculas, apóstrofes, comillas, guiones o "&"
+function normBusqueda(t) {
+  return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/&/g, ' and ').replace(/['’`´"“”]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
 function coincideBusqueda(product, query) {
-  const familias = product.perfil.map((clave) => (FAMILIA_LABELS[clave] ?? clave).toLowerCase());
-  return (
-    product.nombre.toLowerCase().includes(query) ||
-    product.marca.toLowerCase().includes(query) ||
-    familias.some((f) => f.includes(query))
-  );
+  const q = normBusqueda(query);
+  if (!q) return true;
+  const qc = q.replace(/ /g, '');
+  const familias = product.perfil.map((clave) => FAMILIA_LABELS[clave] ?? clave);
+  return [product.nombre, product.marca, ...familias].some((t) => {
+    const n = normBusqueda(t);
+    return n.includes(q) || n.replace(/ /g, '').includes(qc);
+  });
 }
 
 function aplicarFiltros() {
@@ -544,10 +552,16 @@ function puntuarSimilitud(base, cand) {
   if (momentosDe(base).some((x) => momC.includes(x))) s += 1;
   const ratio = precioRef(cand) / precioRef(base);
   if (ratio >= 0.6 && ratio <= 1.6) s += 1;
+  if (s > 0 && esRecienLlegado(cand)) s += 1.5; // los nuevos ingresos tienen prioridad entre similares
   return s;
 }
 
 function razonSimilitud(bases, cand) {
+  const nuevo = esRecienLlegado(cand) ? 'Nuevo · ' : '';
+  return nuevo + razonSimilitudBase(bases, cand);
+}
+
+function razonSimilitudBase(bases, cand) {
   const compartidas = new Set();
   bases.forEach((b) => cand.perfil.filter((x) => b.perfil.includes(x)).forEach((x) => compartidas.add(x)));
   if (compartidas.size) return [...compartidas].map((x) => FAMILIA_LABELS[x] ?? x).slice(0, 2).join(' · ');

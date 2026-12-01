@@ -4,39 +4,58 @@
 const SUG_MAX = 6;
 let sugActivo = -1;
 
-function sugNorm(t) {
-  return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+// Texto "compacto": sin tildes, mayúsculas, apóstrofes, comillas, guiones, espacios ni signos; "&" = "and"
+function sugCompacto(t) {
+  return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
 }
 
-function sugEmpieza(texto, q) {
-  const n = sugNorm(texto);
-  return n.startsWith(q) || n.split(/[\s\-'’]+/).some((w) => w.startsWith(q));
+// Busca dónde el texto EMPIEZA (o alguna de sus palabras empieza) con lo escrito.
+// Devuelve [inicio, fin] en el texto original, o null. Ignora signos al comparar.
+function sugBuscarSpan(texto, qCompacto) {
+  if (!qCompacto) return null;
+  const inicios = [0];
+  for (let i = 1; i < texto.length; i++) if (/[\s\-]/.test(texto[i - 1]) && !/[\s\-]/.test(texto[i])) inicios.push(i);
+  for (const s of inicios) {
+    let acc = '';
+    for (let i = s; i < texto.length; i++) {
+      acc += sugCompacto(texto[i]);
+      const n = Math.min(acc.length, qCompacto.length);
+      if (acc.slice(0, n) !== qCompacto.slice(0, n)) break;
+      if (acc.length >= qCompacto.length) return [s, i + 1];
+    }
+  }
+  return null;
 }
 
 function sugCalcular(textoCrudo) {
-  const q = sugNorm(textoCrudo.trim());
-  if (!q) return [];
+  const qc = sugCompacto(textoCrudo);
+  if (!qc) return [];
+  const empiezaTodo = (t) => { const s = sugBuscarSpan(t, qc); return s && s[0] === 0 ? 1 : 0; };
   const marcas = [...new Set(PRODUCTS.map((p) => p.marca))]
-    .filter((m) => sugEmpieza(m, q))
-    .sort((a, b) => Number(sugNorm(b).startsWith(q)) - Number(sugNorm(a).startsWith(q)) || a.localeCompare(b, 'es'))
+    .filter((m) => sugBuscarSpan(m, qc))
+    .sort((a, b) => empiezaTodo(b) - empiezaTodo(a) || a.localeCompare(b, 'es'))
     .slice(0, 2)
-    .map((m) => ({ tipo: 'marca', texto: m, extra: 'Marca' }));
+    .map((m) => ({ tipo: 'marca', texto: m, extra: 'Marca', span: sugBuscarSpan(m, qc) }));
   const perfumes = PRODUCTS
-    .filter((p) => sugEmpieza(p.nombre, q))
-    .sort((a, b) => Number(sugNorm(b.nombre).startsWith(q)) - Number(sugNorm(a.nombre).startsWith(q)) || a.nombre.localeCompare(b.nombre, 'es'))
-    .map((p) => ({ tipo: 'perfume', texto: p.nombre, extra: p.marca }));
+    .map((p) => {
+      let span = sugBuscarSpan(p.nombre, qc);
+      let ok = !!span;
+      // también por "marca + nombre" (ej. "guerlain vetiver")
+      if (!ok) ok = !!sugBuscarSpan(p.marca + ' ' + p.nombre, qc);
+      return ok ? { p, span } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => empiezaTodo(b.p.nombre) - empiezaTodo(a.p.nombre) || Number(!!b.span) - Number(!!a.span) || a.p.nombre.localeCompare(b.p.nombre, 'es'))
+    .map(({ p, span }) => ({ tipo: 'perfume', texto: p.nombre, extra: p.marca, span }));
   return [...marcas, ...perfumes].slice(0, SUG_MAX);
 }
 
-function sugResaltar(texto, q) {
-  const n = sugNorm(texto);
-  const qn = sugNorm(q.trim());
-  // índice de inicio de palabra que coincide (el texto normalizado conserva la longitud)
-  const m = [...n.matchAll(/[^\s\-'’]+/g)].find((x) => x[0].startsWith(qn));
-  if (!m) return texto;
-  const i = m.index;
+function sugResaltar(item) {
   const f = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  return f(texto.slice(0, i)) + '<mark>' + f(texto.slice(i, i + qn.length)) + '</mark>' + f(texto.slice(i + qn.length));
+  if (!item.span) return f(item.texto);
+  const [a, z] = item.span;
+  return f(item.texto.slice(0, a)) + '<mark>' + f(item.texto.slice(a, z)) + '</mark>' + f(item.texto.slice(z));
 }
 
 function initBuscadorExtra() {
@@ -70,7 +89,7 @@ function initBuscadorExtra() {
     if (!items.length) return cerrar();
     lista.innerHTML = items.map((s, i) => `
       <li role="option" class="buscador-sug ${s.tipo === 'marca' ? 'buscador-sug--marca' : ''}" data-texto="${s.texto.replace(/"/g, '&quot;')}" data-i="${i}">
-        <span class="buscador-sug__texto">${sugResaltar(s.texto, input.value)}</span>
+        <span class="buscador-sug__texto">${sugResaltar(s)}</span>
         <span class="buscador-sug__extra">${s.extra}</span>
       </li>`).join('');
     sugActivo = -1;
