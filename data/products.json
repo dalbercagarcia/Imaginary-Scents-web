@@ -2523,5 +2523,153 @@
     "concentracion": "Elixir de Parfum",
     "estaciones": "Primavera – Otoño – Invierno",
     "momento": "Día y noche"
+  },
+  {
+    "id": "guerlain-lhomme-ideal-extreme",
+    "nombre": "L'Homme Idéal Extrême",
+    "marca": "Guerlain",
+    "categoria": "diseñador",
+    "fechaIngreso": "2026-12-01",
+    "imagen": "assets/guerlain-lhomme-ideal-extreme.png",
+    "descripcion": "Almendra, pimienta rosa y bergamota abren con un toque dulce y especiado; ciruela, canela y heliotropo forman un corazón cálido y frutal, y el tabaco, el cuero, el cedro y el pachulí lo cierran profundo, masculino y sofisticado.",
+    "perfil": [
+      "oriental",
+      "amaderada"
+    ],
+    "temporada": "frio",
+    "frase": "Para el hombre que sabe lo que quiere: cálido, elegante y seductor, ideal para noches frescas y ocasiones donde quiere dejar huella 🌰🔥",
+    "variantes": [
+      {
+        "ml": 5,
+        "precio": 39
+      },
+      {
+        "ml": 10,
+        "precio": 59
+      }
+    ],
+    "concentracion": "EDP",
+    "estaciones": "Otoño – Invierno",
+    "momento": "Día y noche"
+  },
+  {
+    "id": "guerlain-vetiver-parfum",
+    "nombre": "Vetiver Parfum",
+    "marca": "Guerlain",
+    "categoria": "diseñador",
+    "fechaIngreso": "2026-12-01",
+    "imagen": "assets/guerlain-vetiver-parfum.png",
+    "descripcion": "Un vetiver de carácter, ahumado y aromático: enebro, cilantro y regaliz le dan frescura especiada, y la haba tonka suaviza el fondo con un toque dulce y cálido, para un perfume sobrio, limpio y muy elegante.",
+    "perfil": [
+      "amaderada",
+      "fougere"
+    ],
+    "temporada": "todo",
+    "frase": "Para el que prefiere la elegancia discreta: sobrio, ahumado y versátil, perfecto para la oficina y para cualquier época del año 🌿💨",
+    "variantes": [
+      {
+        "ml": 5,
+        "precio": 39
+      },
+      {
+        "ml": 10,
+        "precio": 55
+      }
+    ],
+    "concentracion": "Parfum",
+    "estaciones": "4 estaciones",
+    "momento": "Día y noche"
+  },
+  {
+    "id": "nishane-wulong-cha",
+    "nombre": "Wulong Chá",
+    "marca": "Nishane",
+    "categoria": "nicho",
+    "fechaIngreso": "2026-12-01",
+    "imagen": "assets/nishane-wulong-cha.png",
+    "descripcion": "Bergamota, naranja y mandarina abren brillantes y luminosas junto al may chang; el té oolong y la nuez moscada dan un corazón sereno y aromático, y el higo con almizcle lo cierra suave y limpio: un té fresco de lujo.",
+    "perfil": [
+      "citrica",
+      "fougere"
+    ],
+    "temporada": "calor",
+    "frase": "Para el que busca frescura con clase: cítrico, limpio y relajante, como una taza de té en un día soleado 🍵🍊",
+    "variantes": [
+      {
+        "ml": 3,
+        "precio": 49
+      },
+      {
+        "ml": 5,
+        "precio": 65
+      },
+      {
+        "ml": 10,
+        "precio": 99
+      }
+    ],
+    "concentracion": "Extrait",
+    "estaciones": "Primavera – Verano",
+    "momento": "Día"
+  },
+  {
+    "id": "swiss-arabian-cardamom-and-apple",
+    "nombre": "Cardamom and Apple",
+    "marca": "Swiss Arabian",
+    "categoria": "arabe",
+    "fechaIngreso": "2026-12-01",
+    "imagen": "assets/swiss-arabian-cardamom-and-apple.png",
+    "descripcion": "Manzana verde, cardamomo y mandarina verde abren crujientes y especiados; lavanda, flor de azahar y nuez moscada dan un corazón aromático, y el ámbar, la haba tonka y el cuero cierran cálidos y envolventes.",
+    "perfil": [
+      "oriental",
+      "fougere"
+    ],
+    "temporada": "frio",
+    "frase": "Para el que quiere un aroma árabe distinto: fresco, especiado y acogedor, con un precio que invita a probarlo 🍏✨",
+    "variantes": [
+      {
+        "ml": 5,
+        "precio": 19
+      },
+      {
+        "ml": 10,
+        "precio": 25
+      }
+    ],
+    "concentracion": "EDP",
+    "estaciones": "Primavera – Otoño – Invierno",
+    "momento": "Día y noche"
+  },
+  {
+    "id": "lp-dream-sea",
+    "nombre": "Dream Sea",
+    "marca": "Lorenzo Pazzaglia",
+    "categoria": "nicho",
+    "fechaIngreso": "2026-12-01",
+    "imagen": "assets/lp-dream-sea.png",
+    "descripcion": "Notas acuosas, ozónicas y verdes con pimienta negra y rosa abren como una brisa de mar; ylang-ylang, flores blancas, especias y rosa de Bulgaria dan un corazón sensual, y la vainilla, la sal, el ámbar gris y el sándalo lo cierran cálido y marino.",
+    "perfil": [
+      "fougere",
+      "floral"
+    ],
+    "temporada": "calor",
+    "frase": "Para el soñador que ama el mar: acuático, floral y sensual, ideal para el verano y las noches de playa 🌊🌹",
+    "variantes": [
+      {
+        "ml": 3,
+        "precio": 75
+      },
+      {
+        "ml": 5,
+        "precio": 99
+      },
+      {
+        "ml": 10,
+        "precio": 149
+      }
+    ],
+    "concentracion": "Extrait",
+    "estaciones": "Primavera – Verano – Otoño",
+    "momento": "Día y noche"
   }
 ]
