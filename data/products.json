@@ -781,15 +781,15 @@
     "variantes": [
       {
         "ml": 3,
-        "precio": 36
+        "precio": 55
       },
       {
         "ml": 5,
-        "precio": 57
+        "precio": 75
       },
       {
         "ml": 10,
-        "precio": 110
+        "precio": 115
       }
     ],
     "concentracion": "EDP",
