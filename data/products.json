@@ -14,8 +14,12 @@
     "frase": "Para el que viaja ligero, viste con clase sin esfuerzo y huele a que siempre sabe a dónde va 🍋🌸",
     "variantes": [
       {
+        "ml": 3,
+        "precio": 35
+      },
+      {
         "ml": 5,
-        "precio": 45
+        "precio": 49
       },
       {
         "ml": 10,
@@ -42,8 +46,12 @@
     "frase": "Para el que asocia el verano con tardes largas en la costa italiana, sin necesidad de viajar 🍈🌊",
     "variantes": [
       {
+        "ml": 3,
+        "precio": 35
+      },
+      {
         "ml": 5,
-        "precio": 45
+        "precio": 49
       },
       {
         "ml": 10,
@@ -70,8 +78,12 @@
     "frase": "Para el que huele a cítricos recién cortados y lleva el verano puesto todo el año 🍊🌿",
     "variantes": [
       {
+        "ml": 3,
+        "precio": 35
+      },
+      {
         "ml": 5,
-        "precio": 45
+        "precio": 49
       },
       {
         "ml": 10,
@@ -98,8 +110,12 @@
     "frase": "Para el que prefiere lo simple bien hecho, fresco de día y con carácter al caer la tarde ☀️🌿",
     "variantes": [
       {
+        "ml": 3,
+        "precio": 35
+      },
+      {
         "ml": 5,
-        "precio": 45
+        "precio": 49
       },
       {
         "ml": 10,
