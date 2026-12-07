@@ -360,11 +360,11 @@
     "variantes": [
       {
         "ml": 3,
-        "precio": 35
+        "precio": 49
       },
       {
         "ml": 5,
-        "precio": 55
+        "precio": 65
       },
       {
         "ml": 10,
@@ -422,11 +422,11 @@
     "variantes": [
       {
         "ml": 3,
-        "precio": 60
+        "precio": 85
       },
       {
         "ml": 5,
-        "precio": 95
+        "precio": 119
       },
       {
         "ml": 10,
@@ -1044,15 +1044,15 @@
     "variantes": [
       {
         "ml": 3,
-        "precio": 45
+        "precio": 55
       },
       {
         "ml": 5,
-        "precio": 65
+        "precio": 75
       },
       {
         "ml": 10,
-        "precio": 120
+        "precio": 110
       }
     ],
     "concentracion": "EDP",
