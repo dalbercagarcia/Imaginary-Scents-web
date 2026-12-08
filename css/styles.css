@@ -1628,3 +1628,18 @@ a {
   }
   .marcas-dropdown__item { padding: 0.45rem 0.7rem; border-radius: 8px; font-size: 0.88rem; }
 }
+
+
+/* Beneficios en tarjeta + aviso fijo de envíos */
+.beneficios { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem 0.6rem; margin: 0.85rem 0 0; padding: 0.75rem 0 0; border-top: 1px solid var(--color-border); list-style: none; }
+.beneficios li { display: flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; line-height: 1.25; color: var(--color-text-muted); }
+.beneficios svg { flex: 0 0 auto; width: 18px; height: 18px; color: var(--color-accent); }
+.aviso-envio { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: #1e4027; color: #fff; font-size: 0.78rem; text-align: center; padding: 0.5rem 1rem; border-top: 2px solid var(--color-accent); }
+body { padding-bottom: 2.4rem; }
+.announcement-bar__list li:not(:last-child)::after { content: none; }
+.announcement-bar { overflow: visible; }
+.announcement-bar__list { display: block; white-space: normal; text-align: center; }
+.announcement-bar__list li { display: inline; }
+.announcement-bar__list li + li::before { content: "•"; color: var(--color-accent); margin: 0 0.75rem; }
+@media (max-width: 700px) { .announcement-bar__list li + li { display: none; } .announcement-bar__list { padding: 0.45rem var(--spacing); } }
+.cart-aviso-envio { margin: 0.4rem 0 0.6rem; font-size: 0.75rem; text-align: center; color: var(--color-text-muted); }
