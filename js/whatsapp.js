@@ -17,6 +17,8 @@ function buildWhatsAppMessage(cart) {
     ...lineas,
     '',
     `Total: S/ ${getCartTotal(cart).toFixed(2)}`,
+    '',
+    'Nota: el envío es a cargo del comprador (gratis desde S/250).',
   ].join('\n');
 }
 

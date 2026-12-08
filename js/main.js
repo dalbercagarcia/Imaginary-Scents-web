@@ -122,6 +122,12 @@ function crearTarjetaProducto(product, prefix = 'cat') {
           ? `<a class="btn-avisame" href="${waAvisaLink(product)}" target="_blank" rel="noopener" title="Te avisamos por WhatsApp cuando vuelva a estar disponible">Avísame</a>`
           : `<button type="button" class="btn-add-cart" data-product-id="${product.id}">Agregar</button>`}
       </div>
+      <ul class="beneficios">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="7" width="14" height="10" rx="1"/><path d="M15 10h3l4 3v4h-7z"/><circle cx="6" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>Envíos a todo el Perú</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Perfumes originales</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>+100 clientes satisfechos</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Lima: envío al día siguiente</li>
+      </ul>
     </div>
   `;
 
@@ -652,7 +658,7 @@ function initSugerencias() {
 
 async function cargarCatalogo() {
   try {
-    const res = await fetch('data/products.json');
+    const res = await fetch('data/products.json?v=20261208');
     PRODUCTS = await res.json();
     PRODUCTS.sort((a, b) => a.marca.localeCompare(b.marca, 'es') || a.nombre.localeCompare(b.nombre, 'es'));
     aplicarFiltros();
