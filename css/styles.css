@@ -1643,3 +1643,13 @@ body { padding-bottom: 2.4rem; }
 .announcement-bar__list li + li::before { content: "•"; color: var(--color-accent); margin: 0 0.75rem; }
 @media (max-width: 700px) { .announcement-bar__list li + li { display: none; } .announcement-bar__list { padding: 0.45rem var(--spacing); } }
 .cart-aviso-envio { margin: 0.4rem 0 0.6rem; font-size: 0.75rem; text-align: center; color: var(--color-text-muted); }
+
+/* Alineación de tarjetas: Ver notas, tamaño, precio y beneficios quedan al mismo nivel en cada fila */
+.product-card__body { flex: 1 1 auto; }
+.product-card__body .ver-notas { margin-top: auto; padding-top: 0.5rem; }
+.product-card__footer { min-height: 2.5rem; }
+
+/* Etiquetas en una sola fila (evita que "Más vendido" / "Nuevo" empujen el título) */
+.product-card__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; min-height: 1.6rem; }
+.product-card__badges > span { margin-top: 0; align-self: auto; }
+@media (min-width: 560px) and (max-width: 1099px) { .product-card__nombre { min-height: 2.6em; } }
