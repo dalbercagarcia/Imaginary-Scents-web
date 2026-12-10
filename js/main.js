@@ -100,10 +100,12 @@ function crearTarjetaProducto(product, prefix = 'cat') {
   article.innerHTML = `
     <img src="${product.imagen}" alt="${product.nombre} — ${product.marca}" class="product-card__img" loading="lazy">
     <div class="product-card__body">
-      <span class="product-card__badge">${CATEGORIA_LABELS[product.categoria] ?? product.categoria}</span>
-      ${product.masVendido ? '<span class="product-card__vendido">Más vendido</span>' : ''}
-      ${esRecienLlegado(product) ? '<span class="product-card__nuevo">Nuevo</span>' : ''}
-      ${agotado ? '<span class="product-card__stock">Sin stock</span>' : ''}
+      <div class="product-card__badges">
+        <span class="product-card__badge">${CATEGORIA_LABELS[product.categoria] ?? product.categoria}</span>
+        ${product.masVendido ? '<span class="product-card__vendido">Más vendido</span>' : ''}
+        ${esRecienLlegado(product) ? '<span class="product-card__nuevo">Nuevo</span>' : ''}
+        ${agotado ? '<span class="product-card__stock">Sin stock</span>' : ''}
+      </div>
       <h3 class="product-card__nombre">${product.nombre}</h3>
       <p class="product-card__marca">${product.marca}</p>
       ${product.subtitulo ? `<p class="product-card__subtitulo">${product.subtitulo}</p>` : ''}
