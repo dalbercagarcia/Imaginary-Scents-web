@@ -610,11 +610,11 @@
     "variantes": [
       {
         "ml": 3,
-        "precio": 59
+        "precio": 89
       },
       {
         "ml": 5,
-        "precio": 95
+        "precio": 125
       },
       {
         "ml": 10,
@@ -1169,7 +1169,7 @@
     "variantes": [
       {
         "ml": 5,
-        "precio": 35
+        "precio": 39
       },
       {
         "ml": 10,
@@ -2613,11 +2613,11 @@
     "variantes": [
       {
         "ml": 3,
-        "precio": 49
+        "precio": 65
       },
       {
         "ml": 5,
-        "precio": 65
+        "precio": 85
       },
       {
         "ml": 10,
